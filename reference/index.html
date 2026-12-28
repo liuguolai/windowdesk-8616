@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' file:; script-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>带着书桌找房 · 窗前租房</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="engine.js" defer></script>
+  <script src="homes.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#08765f" d="M2 16 18 2l16 14v15q0 3-3 3H5q-3 0-3-3Z"/><path fill="#fff" d="M10 16h7v7h-7zm9 0h7v7h-7zm-9 9h7v4h-7z"/><path fill="#ffcf73" d="M19 25h7v4h-7z"/></svg>窗前租房</div>
+    <div class="nav-actions">
+      <input type="file" accept=".json,application/json" id="file" hidden>
+      <button id="upload" class="plain"><i data-icon="folder"></i>导入房源</button>
+      <button id="open" class="primary"><i data-icon="bookmark"></i>看房清单 <b id="count">0</b></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <div><h1>带着书桌找房<span>。</span></h1><p>量一量你的书桌，看看哪扇窗前刚好放得下。</p></div>
+    <img src="window.svg" alt="">
+  </div>
+  <section class="filters" aria-label="找房条件">
+    <label><span><i data-icon="pin"></i>片区</span><select id="district" aria-label="片区"></select></label>
+    <label><span><i data-icon="wallet"></i>月租上限</span><span class="field"><input id="budget" inputmode="numeric" value="4000" aria-label="月租上限" aria-describedby="warnings">元</span></label>
+    <label><span><i data-icon="width"></i>桌宽</span><span class="field"><input id="width" inputmode="numeric" value="140" aria-label="桌宽" aria-describedby="warnings">cm</span></label>
+    <label><span><i data-icon="depth"></i>桌深</span><span class="field"><input id="depth" inputmode="numeric" value="60" aria-label="桌深" aria-describedby="warnings">cm</span></label>
+    <label class="toggle"><input id="fit" type="checkbox" role="switch"><span>只看放得下</span></label>
+    <button id="reset" class="plain"><i data-icon="reset"></i>重置条件</button>
+  </section>
+  <div id="warnings" role="alert"></div>
+  <div id="notice" role="status"></div>
+  <div id="lost" role="status"></div>
+  <div class="workspace">
+    <section id="results" aria-labelledby="results-title">
+      <div class="section-heading"><h2 id="results-title">房源列表</h2><span id="total" aria-live="polite"></span></div>
+      <div id="list"></div>
+    </section>
+    <section id="preview" tabindex="-1" aria-label="房源详情"></section>
+  </div>
+  <footer>窗前租房 · 虚构房源体验　|　仅估算桌面占地，搬入路径和座椅空间请现场确认。</footer>
+</main>
+<dialog id="drawer" aria-labelledby="saved-title">
+  <div class="dialog-body">
+    <div class="spread"><h2 id="saved-title">看房清单</h2><button class="plain square" id="close" aria-label="关闭清单"><i data-icon="close"></i></button></div>
+    <p id="criteria"></p>
+    <div id="saved"></div>
+    <p class="hint">现场复量窗边净宽、净深和柱柜位置，另查座椅后退空间、搬入路径和插座。清单仅保留到本页关闭或刷新。</p>
+    <button class="primary" id="download"><i data-icon="down"></i>导出清单 .txt</button>
+  </div>
+</dialog>
+<noscript>请开启 JavaScript 后重新打开页面。</noscript>
+</body>
+</html>
